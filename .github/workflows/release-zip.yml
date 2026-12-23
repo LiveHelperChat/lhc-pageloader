@@ -4,7 +4,6 @@ on:
   release:
     types: [published]
 
-# Aggiungiamo i permessi espliciti per permettere al workflow di modificare il rilascio e caricare gli asset
 permissions:
   contents: write
 
@@ -15,27 +14,20 @@ jobs:
       - name: Checkout del repository
         uses: actions/checkout@v4
 
-      - name: Debug - Mostra informazioni
-        run: |
-          echo "Repository: $GITHUB_REPOSITORY"
-          echo "Tag: ${{ github.event.release.tag_name }}"
-          echo "Contenuto della directory:"
-          ls -la
-
       - name: Crea archivio ZIP dell'estensione
         run: |
-          # Estrae il nome della cartella (es. "pageloader" da "lhc-pageloader")
+          # Nome completo del repository (es. "lhc-pageloader")
           REPO_NAME="${GITHUB_REPOSITORY#*/}"
           echo "Nome repository: $REPO_NAME"
           
-          # Rimuove il prefisso "lhc-" se presente
+          # Nome della cartella interna da comprimere (rimuove "lhc-" se presente)
           if [[ "$REPO_NAME" == lhc-* ]]; then
             FOLDER_NAME="${REPO_NAME#lhc-}"
           else
             FOLDER_NAME="$REPO_NAME"
           fi
           
-          echo "Nome cartella da cercare: $FOLDER_NAME"
+          echo "Cartella da comprimere: $FOLDER_NAME"
           
           # Verifica che la cartella esista
           if [ ! -d "$FOLDER_NAME" ]; then
@@ -45,11 +37,9 @@ jobs:
             exit 1
           fi
           
-          echo "✅ Cartella trovata: $FOLDER_NAME"
-          
-          # Definisce il nome del file ZIP
+          # Definisce il nome del file ZIP con il prefisso originale (es. "lhc-pageloader-1.0.0.zip")
           TAG_NAME="${{ github.event.release.tag_name }}"
-          ZIP_NAME="${FOLDER_NAME}-${TAG_NAME}.zip"
+          ZIP_NAME="${REPO_NAME}-${TAG_NAME}.zip"
           
           echo "Nome file ZIP: $ZIP_NAME"
           
