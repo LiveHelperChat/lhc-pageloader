@@ -29,7 +29,7 @@ class erLhcorePageLoaderSettings
             'style'       => 'spinner',
             'color'       => '#2f80ed',
             'opacity'     => 60,
-            'close_after' => 120,
+            'close_after' => 15,
             'message'     => '',
         );
     }
