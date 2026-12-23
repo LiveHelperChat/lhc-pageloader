@@ -4,6 +4,9 @@ Page Loader for Live Helper Chat (https://livehelperchat.com/)
 
 A lightweight and customizable extension that displays an animated overlay while the Live Helper Chat admin panel is loading. It enhances the user experience by hiding page content until the application is fully ready and interactive.
 
+<img width="1126" height="614" alt="Screenshot 2026-12-23 221329" src="https://github.com/user-attachments/assets/a555a369-3c5e-480a-820d-cbeffa684e35" />
+
+
 ## Features
 - 4 animation styles: spinner, three dots, progress bar, pulsing circle
 - Customizable color via a native color picker
