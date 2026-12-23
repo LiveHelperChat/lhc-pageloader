@@ -5,12 +5,20 @@ $pageLoaderOptions = erLhcorePageLoaderSettings::get();
 <script>
 (function (cfg) {
     var current = null;
-    var english = /^(en)(-|$)/i.test(document.documentElement.lang || navigator.language || '');
+    var operatorLanguage = <?php
+        $operatorLanguage = '';
+        try {
+            $operatorLanguage = (string)erLhcoreClassModelUserSetting::getSetting('user_language', 'en_EN');
+        } catch (Exception $e) {}
+        echo json_encode($operatorLanguage, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+    ?>;
+    var english = /^en([_-]|$)/i.test(operatorLanguage || document.documentElement.lang || navigator.language || '');
     var labels = english ? {
-        close: 'Close', slow: 'The page is taking too long. You can close or reload it.'
+        close: 'Close', slow: 'The page is taking too long. You can close or reload it.', loading: 'Loading…'
     } : {
-        close: 'Chiudi', slow: 'La pagina sta impiegando troppo. Puoi chiudere o ricaricare.'
+        close: 'Chiudi', slow: 'La pagina sta impiegando troppo. Puoi chiudere o ricaricare.', loading: 'Caricamento in corso…'
     };
+    if (cfg.message === 'Caricamento in corso…') { cfg.message = labels.loading; }
 
     var css = '#lhc-pl{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font:16px sans-serif;color:#fff;cursor:wait}'
         + '#lhc-pl button{cursor:pointer;padding:8px 20px;border:0;border-radius:6px;background:#fff;color:#222}'
@@ -71,7 +79,7 @@ $pageLoaderOptions = erLhcorePageLoaderSettings::get();
         button.onclick = hide;
 
         box.appendChild(anim);
-        box.appendChild(text);
+        if (o.message) { box.appendChild(text); }
         box.appendChild(button);
         box.timer = setTimeout(function () {
             text.textContent = labels.slow;

@@ -17,10 +17,11 @@ if (isset($_POST['StoreOptions'])) {
 $tpl->set('options', erLhcorePageLoaderSettings::get());
 
 $Result['content'] = $tpl->fetch();
+$plEnglish = (bool)preg_match('/^en([_-]|$)/i', (string)erLhcoreClassModelUserSetting::getSetting('user_language', 'en_EN'));
 $Result['path'] = array(
     array(
         'url' => erLhcoreClassDesign::baseurl('system/configuration'),
         'title' => erTranslationClassLhTranslation::getInstance()->getTranslation('system/settings', 'System configuration')
     ),
-    array('title' => 'Loader di pagina')
+    array('title' => $plEnglish ? 'Page loader' : 'Loader di pagina')
 );
