@@ -1,167 +1,94 @@
-# 🔄 lhc-pageloader
+# lhc-pageloader
 
-**Loader di pagina per [Live Helper Chat](https://livehelperchat.com/)**
+Page Loader for Live Helper Chat (https://livehelperchat.com/)
 
-Un'estensione leggera e personalizzabile che mostra un overlay animato durante il caricamento del pannello amministrativo di Live Helper Chat. Migliora l'esperienza utente nascondendo il contenuto della pagina finché l'applicazione non è completamente pronta.
+A lightweight and customizable extension that displays an animated overlay while the Live Helper Chat admin panel is loading. It enhances the user experience by hiding page content until the application is fully ready and interactive.
 
-![Versione](https://img.shields.io/badge/version-1.0.0-blue)
-![Licenza](https://img.shields.io/badge/license-GPLv3-green)
-![LHC](https://img.shields.io/badge/Live%20Helper%20Chat-extension-orange)
+## Features
+- 4 animation styles: spinner, three dots, progress bar, pulsing circle
+- Customizable color via a native color picker
+- Adjustable background opacity (10-95%)
+- Auto-close timer (configurable from 5 to 600 seconds)
+- Custom message displayed under the animation (max 100 characters)
+- Multilingual support (automatically detects English/Italian)
+- Zero external dependencies: all CSS and JS are inline
+- Secure: built-in CSRF protection, strict input sanitization, and output escaping
 
----
+## Requirements
+- Live Helper Chat (any recent version)
+- PHP 7.4 or higher
+- Write permissions on the lhc_web/extension/ directory
 
-## ✨ Caratteristiche
+## Installation
 
-- 🎨 **4 stili di animazione** a scelta: anello rotante, tre punti, barra di avanzamento, cerchio pulsante
-- 🎨 **Colore personalizzabile** tramite color picker
-- 🔆 **Opacità dello sfondo** regolabile (10–95%)
-- ⏱️ **Timer di chiusura automatica** configurabile (5–600 secondi)
-- 💬 **Messaggio personalizzato** (max 100 caratteri)
-- 🌐 **Supporto multilingua** (italiano / inglese automatico)
-- ⚡ **Nessuna dipendenza esterna**: tutto il CSS e JS è inline
-- 🔒 **Sicuro**: validazione CSRF, sanitizzazione input, escaping output
-
----
-
-## 📋 Requisiti
-
-- Live Helper Chat (qualsiasi versione recente)
-- PHP 7.4 o superiore
-- Permessi di scrittura sulla cartella `lhc_web/extension/`
-
----
-
-## 📦 Installazione
-
-### 1. Scarica l'estensione
-
-Scarica l'ultima versione dal [sezione Releases](../../releases) e decomprimi il file `lhc-pageloader-X.Y.Z.zip`.
-
-In alternativa, clona il repository direttamente nella cartella delle estensioni:
-
-```bash
-cd /percorso/di/lhc_web/extension/
+1. Download the extension
+Download the latest version from the Releases section and extract the lhc-pageloader-X.Y.Z.zip file.
+Alternatively, clone the repository directly into your extensions folder:
+cd /path/to/lhc_web/extension/
 git clone https://github.com/PeopleInside/lhc-pageloader.git
-```
 
-### 2. Copia la cartella
-
-Assicurati che la cartella `pageloader` sia presente in:
-
-```
+2. Copy the folder
+Ensure that the pageloader folder is placed exactly here:
 lhc_web/extension/pageloader/
-```
+Important: The folder to copy is pageloader, not the entire repository root.
 
-> ⚠️ **Importante**: la cartella da copiare è `pageloader`, **non** l'intero repository.
-
-### 3. Registra l'estensione
-
-Apri il file `lhc_web/settings/settings.ini.php` e aggiungi `pageloader` all'array `extensions`, **senza rimuovere** quelle già presenti:
-
-```php
+3. Register the extension
+Open the file lhc_web/settings/settings.ini.php and add pageloader to the extensions array, without removing any existing extensions:
 'extensions' => array(
-    0 => 'nomi_altre_estensioni',
+    0 => 'other_existing_extension',
     1 => 'pageloader',
 ),
-```
 
-### 4. Svuota la cache
+4. Clear the cache
+From the LHC admin panel, navigate to: System configuration -> Clear cache
 
-Dal pannello amministrativo di LHC:
+5. Configure the extension
+Open the following URL in your browser:
+https://yourdomain.com/index.php/site_admin/pageloader/settings
+Or navigate to System configuration and select the "Page loader" tab.
 
-**Sistema → Configurazione → Pulisci cache**
+## Configuration Options
+- Show loader: Enable or disable the overlay (true/false)
+- Loader type: Animation style (spinner, dots, bar, pulse)
+- Color: Main color of the animation (Any valid hex color, e.g., #2f80ed)
+- Background opacity: Transparency of the overlay (10 - 95 %)
+- Show "Close" after: Time before the close button appears (5 - 600 seconds)
+- Message: Text displayed below the animation (Max 100 characters)
 
-### 5. Configura l'estensione
+Tip: Use the "Preview" button to test your settings in real-time before saving.
 
-Apri nel browser:
-
-```
-https://iltuosito.it/index.php/site_admin/pageloader/settings
-```
-
-Oppure naviga in **Sistema → Configurazione** e seleziona la scheda **"Loader di pagina"**.
-
----
-
-## ⚙️ Opzioni di configurazione
-
-| Opzione | Descrizione | Valori |
-|---------|-------------|--------|
-| **Mostra il loader** | Attiva o disattiva l'overlay | ✓ / ✗ |
-| **Tipo di loader** | Stile dell'animazione | `spinner` · `dots` · `bar` · `pulse` |
-| **Colore** | Colore principale dell'animazione | Qualsiasi colore hex (es. `#2f80ed`) |
-| **Opacità sfondo** | Trasparenza dell'overlay | 10 – 95 (%) |
-| **Mostra "Chiudi" dopo** | Tempo prima che appaia il pulsante di chiusura | 5 – 600 (secondi) |
-| **Messaggio** | Testo mostrato sotto l'animazione | Max 100 caratteri |
-
-> 💡 Usa il pulsante **"Anteprima"** per testare le impostazioni prima di salvarle.
-
----
-
-## 🔐 Permessi utente
-
-Gli utenti **non amministratori** che devono poter configurare il loader richiedono il permesso:
-
-```
+## User Permissions
+Non-administrator users who need to configure the loader require the following permission:
 lhpageloader / configure
-```
+This can be assigned in: Users and groups -> Groups -> Roles/Permissions.
 
-Da assegnare in: **Utenti e gruppi → Gruppi → Permessi**.
+## Uninstallation
+1. Open lhc_web/settings/settings.ini.php
+2. Remove pageloader from the extensions array
+3. Clear the LHC cache
+4. (Optional) Delete the lhc_web/extension/pageloader/ directory
 
----
-
-## 🗑️ Disinstallazione
-
-1. Apri `lhc_web/settings/settings.ini.php`
-2. Rimuovi `pageloader` dall'array `extensions`
-3. Svuota la cache di LHC
-4. (Opzionale) Elimina la cartella `lhc_web/extension/pageloader/`
-
----
-
-## 🛠️ Sviluppo
-
-Struttura dell'estensione:
-
-```
+## Development Structure
 pageloader/
-├── bootstrap/
-│   └── bootstrap.php           # Inizializzazione estensione
-├── classes/
-│   └── pageloadersettings.php  # Gestione configurazione
-├── design/
-│   └── pageloadertheme/
-│       └── tpl/                # Template e hook UI
-└── modules/
-    └── lhpageloader/
-        ├── module.php          # Definizione rotte
-        └── settings.php        # Endpoint impostazioni
-```
+|-- bootstrap/
+|   |-- bootstrap.php           (Extension initialization)
+|-- classes/
+|   |-- pageloadersettings.php  (Configuration management)
+|-- design/
+|   |-- pageloadertheme/
+|       |-- tpl/                (Templates and UI hooks)
+|-- modules/
+    |-- lhpageloader/
+        |-- module.php          (Route definitions)
+        |-- settings.php        (Settings endpoint)
 
----
+## ⚠️ Disclaimer
+This software is provided "as is", without warranty of any kind, express or implied. The author is not responsible for any direct or indirect damages, data loss, or issues arising from the use, installation, or modification of this extension. Always test in a staging environment before deploying to production and ensure you have a complete backup of your system.
 
-## 📄 Licenza
-
-Questo progetto è distribuito sotto licenza [GNU GPLv3](LICENSE).
-
-```
-
+## License
+This project is distributed under the GNU GPLv3 License.
 Copyright (C) 2026 PeopleInside
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
 
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-```
-
----
-
-## 🤝 Contributi
-
-Segnalazioni bug, suggerimenti e pull request sono benvenuti! Apri una [issue](../../issues) o invia una PR.
-
----
-
-<p align="center">
-  <strong>Fatto con ❤️ per la community di Live Helper Chat</strong>
-</p>
+## Contributing
+Bug reports, feature suggestions, and pull requests are welcome! Please open an issue or submit a PR.
