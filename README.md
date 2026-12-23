@@ -82,8 +82,10 @@ pageloader/
         |-- module.php          (Route definitions)
         |-- settings.php        (Settings endpoint)
 
-## ⚠️ Disclaimer
-This software is provided "as is", without warranty of any kind, express or implied. The author is not responsible for any direct or indirect damages, data loss, or issues arising from the use, installation, or modification of this extension. Always test in a staging environment before deploying to production and ensure you have a complete backup of your system.
+## Disclaimer
+This software is provided "AS IS", without any warranty. While it has been tested and reasonable efforts are made to ensure security and reliability, no guarantees are provided. As an open project, anyone may contribute or report issues, but this does not imply endorsement or liability from the maintainers.
+
+You use this software entirely at your own risk. The authors and contributors are not liable for any damages, data loss, or unexpected behavior resulting from its use, modification, or distribution. Always review and test the code independently before deploying it in critical or production environments.
 
 ## License
 This project is distributed under the GNU GPLv3 License.
