@@ -4,8 +4,16 @@ class erLhcorePageLoaderSettings
 {
     const KEY = 'pageloader_options';
 
-    public static function styles()
+    public static function styles($english = false)
     {
+        if ($english) {
+            return array(
+                'spinner' => 'Spinner',
+                'dots'    => 'Three dots',
+                'bar'     => 'Progress bar',
+                'pulse'   => 'Pulsing circle',
+            );
+        }
         return array(
             'spinner' => 'Anello rotante',
             'dots'    => 'Tre punti',
@@ -22,7 +30,7 @@ class erLhcorePageLoaderSettings
             'color'       => '#2f80ed',
             'opacity'     => 60,
             'close_after' => 120,
-            'message'     => 'Caricamento in corso…',
+            'message'     => '',
         );
     }
 
